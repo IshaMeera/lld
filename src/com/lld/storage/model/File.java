@@ -6,10 +6,11 @@ public class File {
     public String fileId;
     public String name;
     public long size;
-    String type;
+    public String type;
     public String path;
-    String ownerId;
+    public String ownerId;
+    public String folderId;
     public FileStatus status;
-    LocalDateTime createdAt;
-    LocalDateTime modifiedAt;
+    public LocalDateTime createdAt;
+    public LocalDateTime modifiedAt;
 }

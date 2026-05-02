@@ -23,7 +23,7 @@ public class FileService {
         this.permissionRepository = permissionRepository;
     }
 
-    public void uploadFile(File file, String userId) {
+    public void uploadFile(File file, String userId, String folderId) {
         //validate
         validateService.validate(file);
 
@@ -31,6 +31,8 @@ public class FileService {
         String path = storageService.store(file);
         file.path = path;
         file.status = FileStatus.ACTIVE;
+        //assign folder
+        file.folderId = folderId;
         //save metadata
         fileRepository.save(file);
         //give uploader editor permission
@@ -74,5 +76,16 @@ public class FileService {
 
         file.status = FileStatus.ACTIVE;
         fileRepository.save(file);
+    }
+
+    public void shareFile(String fileId, String ownerId, String targetUserId, Role role){
+        Role ownerRole = permissionRepository.getRole(fileId, ownerId);
+        if(ownerRole != Role.EDITOR) {
+            throw new RuntimeException("Only editor can share file");
+        }
+        if(role == null){
+            throw new RuntimeException("Role must be specified");
+        }
+        permissionRepository.addPermission(fileId, targetUserId, role);
     }
 }
